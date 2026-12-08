@@ -1,0 +1,41 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:transparent">
+<script type="module">
+import { drawGuy } from '../src/overlay/guy.js';
+function cap(c, s, color) { // mortarboard silhouette for the menu bar
+  const x = c.getContext('2d'); x.clearRect(0,0,c.width,c.height); x.save(); x.scale(s, s);
+  x.fillStyle = color; x.strokeStyle = color; x.lineJoin = 'round';
+  // board
+  x.beginPath(); x.moveTo(9, 2.2); x.lineTo(17.2, 6.2); x.lineTo(9, 10.2); x.lineTo(0.8, 6.2); x.closePath(); x.fill();
+  // skull cap
+  x.beginPath(); x.moveTo(4.2, 8.6); x.lineTo(4.2, 12.2); x.quadraticCurveTo(9, 15.6, 13.8, 12.2); x.lineTo(13.8, 8.6); x.lineTo(9, 11); x.closePath(); x.fill();
+  // tassel
+  x.lineWidth = 1.1; x.beginPath(); x.moveTo(9, 6.2); x.lineTo(15.4, 7.6); x.lineTo(15.4, 12.4); x.stroke();
+  x.beginPath(); x.arc(15.4, 13.4, 1.3, 0, Math.PI*2); x.fill();
+  x.restore(); return c.toDataURL('image/png');
+}
+function canvas(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+function appIcon(size) {
+  const c = canvas(size, size), x = c.getContext('2d'); const k = size / 1024;
+  x.save(); x.scale(k, k);
+  // macOS-style rounded square
+  const r = 230, m = 100, s = 824;
+  x.beginPath(); x.roundRect(m, m, s, s, r);
+  const g = x.createLinearGradient(0, m, 0, m + s); g.addColorStop(0, '#fff4e6'); g.addColorStop(1, '#ffd9c2'); x.fillStyle = g;
+  x.shadowColor = 'rgba(0,0,0,0.28)'; x.shadowBlur = 40; x.shadowOffsetY = 14; x.fill(); x.shadowColor = 'transparent';
+  x.save(); x.clip();
+  // he peeks over the top edge of a window
+  drawGuy(x, { x: 512, y: 1000, scale: 9.2, face: 1, walk: 0, walkAmt: 0, bob: 0, squash: 1, armF: 0.2, armB: 0.2, wag: 0,
+    brows: 'stern', mouth: 'flat', look: { x: -0.45, y: 0.15 }, blink: 0, tassel: 0.55, shadow: 0 });
+  x.fillStyle = '#2b2f3a'; x.fillRect(m, 712, s, 400);
+  x.fillStyle = '#454b5c'; x.fillRect(m, 712, s, 16);
+  for (const [cx, col] of [[190, '#ff5f57'], [232, '#febc2e'], [274, '#28c840']]) { x.fillStyle = col; x.beginPath(); x.arc(cx, 770, 15, 0, Math.PI * 2); x.fill(); }
+  x.restore(); x.restore();
+  return c.toDataURL('image/png');
+}
+window.__icons = () => ({
+  trayTemplate: cap(canvas(18, 18), 1, '#000'), trayTemplate2x: cap(canvas(36, 36), 2, '#000'),
+  trayWin: cap(canvas(16, 16), 16 / 18, '#ffffff'), trayWin2x: cap(canvas(32, 32), 32 / 18, '#ffffff'),
+  icon: appIcon(1024),
+});
+window.__ready = true;
+</script>

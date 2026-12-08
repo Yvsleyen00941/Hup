@@ -1,0 +1,87 @@
+# Runs the released Windows build on a GitHub Windows machine against fake feed tabs in Chrome, Edge and Firefox,
+# with screenshots, and checks that he closes the feed tab and leaves a study tab alone.
+name: Windows test
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to test
+        default: v0.1.0
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - name: Get the portable build
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          New-Item -ItemType Directory -Force C:\t\shots, C:\t\snap | Out-Null
+          gh release download "${{ inputs.tag }}" -R "${{ github.repository }}" -p "*Portable*" -D C:\t
+          Get-ChildItem C:\t
+      - name: Run Hup against fake tabs
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          function Shot($name) {
+            $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+            $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+            $g = [System.Drawing.Graphics]::FromImage($bmp)
+            $g.CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size, ([System.Drawing.CopyPixelOperation]::SourceCopy -bor [System.Drawing.CopyPixelOperation]::CaptureBlt))
+            $bmp.Save("C:\t\shots\$name.png"); $g.Dispose(); $bmp.Dispose()
+          }
+          function Page($file, $title, $body) {
+            Set-Content -Encoding utf8 "C:\t\$file" "<!doctype html><html><head><meta charset=utf-8><title>$title</title></head><body style='margin:0;font:28px sans-serif;background:#111;color:#eee;display:grid;place-items:center;height:100vh'>$body</body></html>"
+          }
+          Page 'study.html' 'Chapter 4 - Thermodynamics' 'Chapter 4: Thermodynamics'
+          Page 'tiktok.html' 'TikTok - Make Your Day' 'For You: endless feed'
+          Page 'threads.html' 'Threads in Java - Tutorial' 'Threads in Java (study material)'
+          $titles = { (Get-Process chrome, msedge, firefox -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowTitle } | ForEach-Object { "$($_.ProcessName): $($_.MainWindowTitle)" }) -join ' | ' }
+          $settings = "$env:APPDATA\Hup\settings.json"
+          $exe = (Get-ChildItem C:\t\*Portable*.exe).FullName
+          Start-Process $exe -ArgumentList '--dev', '--snap=C:\t\snap'
+          Start-Sleep 8
+          Shot 'a-started'
+          $browsers = @(
+            @{ n = 'chrome'; p = 'C:\Program Files\Google\Chrome\Application\chrome.exe'; a = @('--no-first-run', '--no-default-browser-check', '--user-data-dir=C:\t\p-chrome', '--new-window') },
+            @{ n = 'msedge'; p = 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'; a = @('--no-first-run', '--no-default-browser-check', '--user-data-dir=C:\t\p-edge', '--new-window') },
+            @{ n = 'firefox'; p = 'C:\Program Files\Mozilla Firefox\firefox.exe'; a = @('-no-remote', '-profile', 'C:\t\p-ff', '-new-window') }
+          )
+          New-Item -ItemType Directory -Force C:\t\p-ff | Out-Null
+          $results = @()
+          foreach ($b in $browsers) {
+            if (-not (Test-Path $b.p)) { $results += "$($b.n): not installed"; continue }
+            # 1) study material with a feed-like word in the title: he must stay away
+            Start-Process $b.p -ArgumentList ($b.a + 'file:///C:/t/threads.html')
+            Start-Sleep 4
+            Shot "$($b.n)-1-threads-open"
+            $before = & $titles
+            Start-Sleep 22
+            Shot "$($b.n)-2-threads-after-22s"
+            $snapCount = (Get-ChildItem C:\t\snap -ErrorAction SilentlyContinue).Count
+            $results += "$($b.n) study tab: titles=[$before] -> [$(& $titles)] snaps=$snapCount"
+            Stop-Process -Name $b.n -Force -ErrorAction SilentlyContinue
+            Start-Sleep 3
+            # 2) study tab, then a TikTok tab in front: he should come, count down and close the TikTok tab
+            Start-Process $b.p -ArgumentList ($b.a + @('file:///C:/t/study.html', 'file:///C:/t/tiktok.html'))
+            Start-Sleep 4
+            $t0 = & $titles
+            for ($i = 0; $i -lt 22; $i++) { Shot ("$($b.n)-3-feed-{0:d2}" -f $i); Start-Sleep -Milliseconds 1500 }
+            $closed = if (Test-Path $settings) { (Get-Content $settings -Raw) } else { 'no settings file' }
+            $results += "$($b.n) feed tab: titles before=[$t0] after=[$(& $titles)] settings=$closed"
+            Stop-Process -Name $b.n -Force -ErrorAction SilentlyContinue
+            Start-Sleep 3
+          }
+          $results | Tee-Object C:\t\results.txt
+          Get-ChildItem C:\t\snap | Select-Object -First 40 Name | Out-String | Add-Content C:\t\results.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-test
+          path: |
+            C:\t\shots
+            C:\t\snap
+            C:\t\results.txt

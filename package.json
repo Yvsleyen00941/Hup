@@ -1,0 +1,121 @@
+{
+  "name": "hup",
+  "productName": "Hup",
+  "version": "0.1.0",
+  "description": "A little study buddy who catches you doomscrolling and smashes the tab shut. Free for Mac and Windows.",
+  "main": "src/main/main.js",
+  "author": {
+    "name": "Yorben Vander Sleyen",
+    "url": "https://yorben.me"
+  },
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "preview": "electron scripts/preview.js",
+    "dist:mac": "electron-builder --mac --arm64 --x64",
+    "dist:win": "electron-builder --win",
+    "prep:cross": "npm install --no-save --force @koromix/koffi-win32-x64@3.4.0 @koromix/koffi-darwin-x64@3.4.0 @koromix/koffi-darwin-arm64@3.4.0"
+  },
+  "dependencies": {
+    "koffi": "^3.4.0"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  },
+  "homepage": "https://yorben.me/hup/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Yvsleyen00941/Hup.git"
+  },
+  "build": {
+    "appId": "com.yorben.Hup",
+    "productName": "Hup",
+    "copyright": "© 2026 Yorben Vander Sleyen",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "asarUnpack": [
+      "node_modules/koffi/**",
+      "node_modules/@koromix/**"
+    ],
+    "mac": {
+      "icon": "build/icon.png",
+      "category": "public.app-category.education",
+      "target": [
+        "dmg"
+      ],
+      "identity": "-",
+      "extendInfo": {
+        "LSUIElement": true,
+        "NSHighResolutionCapable": true,
+        "NSAppleEventsUsageDescription": "Hup reads the address of the tab in front of you to spot TikTok, Instagram and other feeds, and closes that tab when you keep scrolling."
+      },
+      "files": [
+        "!node_modules/@koromix/koffi-win32-*/**"
+      ],
+      "minimumSystemVersion": "12.0",
+      "hardenedRuntime": false
+    },
+    "dmg": {
+      "title": "Hup",
+      "contents": [
+        {
+          "x": 150,
+          "y": 190
+        },
+        {
+          "x": 390,
+          "y": 190,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ],
+      "window": {
+        "width": 540,
+        "height": 380
+      },
+      "artifactName": "Hup-macOS-${arch}-v${version}.${ext}"
+    },
+    "win": {
+      "icon": "build/icon-win.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "files": [
+        "!node_modules/@koromix/koffi-darwin-*/**"
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "runAfterFinish": true,
+      "createDesktopShortcut": false,
+      "shortcutName": "Hup",
+      "artifactName": "Hup-Windows-x64-Setup-v${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "Hup-Windows-x64-Portable-v${version}.${ext}"
+    }
+  }
+}
