@@ -46,8 +46,8 @@ jobs:
           Start-Sleep 8
           Shot 'a-started'
           $browsers = @(
-            @{ n = 'chrome'; p = 'C:\Program Files\Google\Chrome\Application\chrome.exe'; a = @('--no-first-run', '--no-default-browser-check', '--user-data-dir=C:\t\p-chrome', '--new-window') },
-            @{ n = 'msedge'; p = 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'; a = @('--no-first-run', '--no-default-browser-check', '--user-data-dir=C:\t\p-edge', '--new-window') },
+            @{ n = 'chrome'; p = 'C:\Program Files\Google\Chrome\Application\chrome.exe'; a = @('--no-first-run', '--no-default-browser-check', '--user-data-dir=C:\t\p-chrome', '--new-window', '--hide-crash-restore-bubble') },
+            @{ n = 'msedge'; p = 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'; a = @('--no-first-run', '--no-default-browser-check', '--user-data-dir=C:\t\p-edge', '--new-window', '--hide-crash-restore-bubble') },
             @{ n = 'firefox'; p = 'C:\Program Files\Mozilla Firefox\firefox.exe'; a = @('-no-remote', '-profile', 'C:\t\p-ff', '-new-window') }
           )
           New-Item -ItemType Directory -Force C:\t\p-ff | Out-Null
@@ -66,7 +66,14 @@ jobs:
             Stop-Process -Name $b.n -Force -ErrorAction SilentlyContinue
             Start-Sleep 3
             # 2) study tab, then a TikTok tab in front: he should come, count down and close the TikTok tab
-            Start-Process $b.p -ArgumentList ($b.a + @('file:///C:/t/study.html', 'file:///C:/t/tiktok.html'))
+            if ($b.n -eq 'firefox') {
+              Start-Process $b.p -ArgumentList ($b.a + @('file:///C:/t/study.html', 'file:///C:/t/tiktok.html'))
+            } else {
+              # Chromium makes the first tab active, so open the study page first and the feed as a new tab on top
+              Start-Process $b.p -ArgumentList ($b.a + 'file:///C:/t/study.html')
+              Start-Sleep 3
+              Start-Process $b.p -ArgumentList ($b.a[0..2] + 'file:///C:/t/tiktok.html')
+            }
             Start-Sleep 4
             $t0 = & $titles
             for ($i = 0; $i -lt 22; $i++) { Shot ("$($b.n)-3-feed-{0:d2}" -f $i); Start-Sleep -Milliseconds 1500 }
