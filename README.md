@@ -91,6 +91,8 @@ sharp on any screen. [koffi](https://koffi.dev) reads the front window on Window
 
 Hup's page: [yorben.me/hup](https://yorben.me/hup/).
 
+Study guide, with Screen Time, Focus sessions and blockers compared: [English](https://yorben.me/guides/stop-doomscrolling-while-studying/) · [Nederlands](https://yorben.me/guides/stoppen-met-scrollen-tijdens-het-studeren/) · [Deutsch](https://yorben.me/guides/doomscrolling-beim-lernen-stoppen/) · [Français](https://yorben.me/guides/arreter-de-scroller-en-revisant/) · [Español](https://yorben.me/guides/dejar-de-hacer-scroll-mientras-estudias/)
+
 ## License
 
 MIT © 2026 Yorben Vander Sleyen
