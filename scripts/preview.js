@@ -15,6 +15,7 @@ const realArg = (process.argv.find((a) => a.startsWith('--real=')) || '').slice(
 const FPS = 30;
 const EVERY = Number((process.argv.find((a) => a.startsWith('--every=')) || '=1').split('=')[1]) || 1; // save every Nth frame
 const JPG = process.argv.includes('--jpg'); // much faster to write than PNG at full screen size
+const SCALE = Number((process.argv.find((a) => a.startsWith('--scale=')) || '=1').split('=')[1]) || 1; // 2 = retina frames
 const phases = [];
 
 function realCase() {
@@ -36,8 +37,8 @@ app.whenReady().then(async () => {
   const real = realCase();
   const W = real ? real.W : 1280, H = real ? real.H : 800;
   const win = new BrowserWindow({
-    width: W, height: H, show: false, useContentSize: true, enableLargerThanScreen: true,
-    webPreferences: { offscreen: true, contextIsolation: true, sandbox: false },
+    width: W * SCALE, height: H * SCALE, show: false, useContentSize: true, enableLargerThanScreen: true,
+    webPreferences: { offscreen: true, contextIsolation: true, sandbox: false, zoomFactor: SCALE },
   });
   win.webContents.setFrameRate(60);
   await win.loadFile(path.join(__dirname, '..', 'src', 'overlay', 'index.html'), { search: 'preview=1' });
