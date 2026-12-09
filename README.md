@@ -37,6 +37,7 @@ Hup lives in the menu bar (Mac) or the notification area (Windows). There's no w
 
 - **He watches the feeds, not you.** TikTok, Instagram, YouTube Shorts, X, Reddit, Facebook, Snapchat and
   Threads, each one switchable in the menu. Normal YouTube videos, Google Docs, PDFs and everything else are left alone.
+  YouTube Shorts works on a Mac only for now: on Windows Hup sees page titles, and a Short's title looks like any other video's.
 - **A warning first.** After 10 seconds on a feed he climbs up over the top of your browser window and tells you
   to get back to work. Switch tabs and he cheers you on and climbs back down.
 - **Then the mallet.** Stay on the feed and he counts down from 10, jumps onto the tab and hits it three times.
