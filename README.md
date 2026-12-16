@@ -7,7 +7,7 @@
 
 A little study buddy who catches you doomscrolling and smashes the tab shut.
 
-**Download v0.1.0:** [Mac (Apple silicon)](https://github.com/Yvsleyen00941/Hup/releases/download/v0.1.0/Hup-macOS-arm64-v0.1.0.dmg) · [Mac (Intel)](https://github.com/Yvsleyen00941/Hup/releases/download/v0.1.0/Hup-macOS-x64-v0.1.0.dmg) · [Windows installer](https://github.com/Yvsleyen00941/Hup/releases/download/v0.1.0/Hup-Windows-x64-Setup-v0.1.0.exe) · [Windows portable](https://github.com/Yvsleyen00941/Hup/releases/download/v0.1.0/Hup-Windows-x64-Portable-v0.1.0.exe) · free, no account
+**Download v0.1.1:** [Mac (Apple silicon)](https://github.com/Yvsleyen00941/Hup/releases/download/v0.1.1/Hup-macOS-arm64-v0.1.1.dmg) · [Mac (Intel)](https://github.com/Yvsleyen00941/Hup/releases/download/v0.1.1/Hup-macOS-x64-v0.1.1.dmg) · [Windows installer](https://github.com/Yvsleyen00941/Hup/releases/download/v0.1.1/Hup-Windows-x64-Setup-v0.1.1.exe) · [Windows portable](https://github.com/Yvsleyen00941/Hup/releases/download/v0.1.1/Hup-Windows-x64-Portable-v0.1.1.exe) · free, no account
 
 Open TikTok while you should be studying and Hup peeks up over the edge of your browser:
 "Hup! Back to studying." Leave the tab and he cheers. Stay, and he counts down, climbs onto
@@ -21,13 +21,13 @@ This is version 0.1, the first public version, for Mac and Windows. It was made 
 
 ## Install
 
-- **Mac:** download the `.dmg` for [Apple silicon](https://github.com/Yvsleyen00941/Hup/releases/download/v0.1.0/Hup-macOS-arm64-v0.1.0.dmg)
-  or [Intel](https://github.com/Yvsleyen00941/Hup/releases/download/v0.1.0/Hup-macOS-x64-v0.1.0.dmg) and drag Hup
+- **Mac:** download the `.dmg` for [Apple silicon](https://github.com/Yvsleyen00941/Hup/releases/download/v0.1.1/Hup-macOS-arm64-v0.1.1.dmg)
+  or [Intel](https://github.com/Yvsleyen00941/Hup/releases/download/v0.1.1/Hup-macOS-x64-v0.1.1.dmg) and drag Hup
   to Applications. Hup isn't notarized, so the first time go to System Settings → Privacy & Security and click
   Open Anyway. macOS 12 or later.
 - **Homebrew:** `brew install --cask Yvsleyen00941/tap/hup`
-- **Windows:** the [installer](https://github.com/Yvsleyen00941/Hup/releases/download/v0.1.0/Hup-Windows-x64-Setup-v0.1.0.exe)
-  (no admin rights needed) or the [portable .exe](https://github.com/Yvsleyen00941/Hup/releases/download/v0.1.0/Hup-Windows-x64-Portable-v0.1.0.exe).
+- **Windows:** the [installer](https://github.com/Yvsleyen00941/Hup/releases/download/v0.1.1/Hup-Windows-x64-Setup-v0.1.1.exe)
+  (no admin rights needed) or the [portable .exe](https://github.com/Yvsleyen00941/Hup/releases/download/v0.1.1/Hup-Windows-x64-Portable-v0.1.1.exe).
   Windows 10 or 11, 64-bit. If SmartScreen warns you, click More info → Run anyway.
 - **Scoop:** `scoop bucket add yorben https://github.com/Yvsleyen00941/scoop-bucket`, then `scoop install yorben/hup`
 

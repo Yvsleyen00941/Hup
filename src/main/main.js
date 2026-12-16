@@ -1,7 +1,7 @@
 'use strict';
 // Hup: a little guy who notices you doomscrolling, tells you to get back to studying,
 // and if you don't, walks over to the tab's close button and stomps on it.
-const { app, BrowserWindow, Tray, Menu, screen, ipcMain, nativeImage, powerMonitor, nativeTheme } = require('electron');
+const { app, BrowserWindow, Tray, Menu, screen, ipcMain, nativeImage, powerMonitor, nativeTheme, shell } = require('electron');
 const path = require('path');
 const store = require('./store');
 const sites = require('./sites');
@@ -35,7 +35,7 @@ const WORDS = {
     study: 'Study mode', pause: 'Take a 10-minute break', pausedUntil: 'On a break until {t}', endPause: 'End the break',
     sites: 'Sites he watches', grace: 'He shows up after', countdownMenu: 'He closes it after', seconds: '{n} seconds',
     sound: 'Sounds', login: 'Open at login', tryNow: 'Show him to me', closed: 'Tabs closed so far: {n}',
-    needAccess: 'Let Hup see your browser tabs…', quit: 'Quit Hup',
+    needAccess: 'Let Hup see your browser tabs…', quit: 'Quit Hup', coffee: 'Buy me a coffee…',
   },
   nl: {
     scold: ['Hup! Verder studeren.', 'Hé! De examens, weet je nog?', 'Betrapt aan het scrollen.', 'Nee. Niet nu.'],
@@ -44,7 +44,7 @@ const WORDS = {
     study: 'Studiemodus', pause: 'Neem 10 minuten pauze', pausedUntil: 'Pauze tot {t}', endPause: 'Pauze stoppen',
     sites: 'Sites die hij in de gaten houdt', grace: 'Hij komt na', countdownMenu: 'Hij sluit na', seconds: '{n} seconden',
     sound: 'Geluid', login: 'Openen bij inloggen', tryNow: 'Laat hem eens zien', closed: 'Tabs gesloten: {n}',
-    needAccess: 'Laat Hup je browsertabs zien…', quit: 'Hup afsluiten',
+    needAccess: 'Laat Hup je browsertabs zien…', quit: 'Hup afsluiten', coffee: 'Trakteer me op een koffie…',
   },
 };
 let T = WORDS.en;
@@ -297,13 +297,13 @@ function updateTrayMenu() {
     { label: T.tryNow, click: () => setTimeout(demo, 250) },
     { label: T.closed.replace('{n}', store.get('closedCount') || 0), enabled: false },
     { type: 'separator' },
+    { label: T.coffee, click: () => shell.openExternal('https://yorben.me/coffee/') },
     { label: T.quit, click: () => app.quit() },
   ]);
   tray.setContextMenu(menu);
 }
 
 function openAutomationSettings() {
-  const { shell } = require('electron');
   shell.openExternal('x-apple.systempreferences:com.apple.preference.security?Privacy_Automation');
 }
 
