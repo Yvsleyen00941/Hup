@@ -86,6 +86,7 @@ sharp on any screen. [koffi](https://koffi.dev) reads the front window on Window
 
 - [Frostline](https://github.com/Yvsleyen00941/Frostline): snow piles up on your windows and a little red plow clears it. Mac and Windows.
 - [Snow for websites](https://github.com/Yvsleyen00941/frostline-snow): Frostline's snow on any website, in one line of code.
+- [Snowfield](https://yorben.me/snowfield/): one real map of the world under snow, that everybody draws on together, live. In your browser.
 - [Veil](https://github.com/Yvsleyen00941/Veil): everything but the app you're working in freezes over.
 - [Rime](https://github.com/Yvsleyen00941/Rime): a PDF reader that freezes your screen around the page.
 - [Tape](https://github.com/Yvsleyen00941/Tape) and [Needle](https://github.com/Yvsleyen00941/Needle): a stock ticker and a now-playing record for the corner of your Mac screen.
